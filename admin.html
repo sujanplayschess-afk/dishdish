@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin — For Her</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09080f;--surface:#111019;--surface2:#161524;--surface3:#1c1b2c;
+  --border:rgba(255,255,255,0.07);--border-hover:rgba(255,255,255,0.12);
+  --gold:#e8a96a;--gold-dim:rgba(232,169,106,0.10);--gold-border:rgba(232,169,106,0.22);
+  --white:#f0e8da;--dim:rgba(240,232,218,0.42);--dim2:rgba(240,232,218,0.25);
+  --danger:#c45c5c;--success:#5aac7e;
+  --ph:'Playfair Display',serif;--fb:'Jost',sans-serif;
+}
+body{background:var(--bg);color:var(--white);font-family:var(--fb);font-weight:300;min-height:100vh;padding-bottom:80px;-webkit-font-smoothing:antialiased;}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 36px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,8,15,.96);backdrop-filter:blur(12px);z-index:100;}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-icon{width:30px;height:30px;border:1px solid var(--gold-border);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-icon::after{content:'';width:0;height:0;border-left:8px solid var(--gold);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px;}
+.logo-text{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);}
+.logo-text strong{color:var(--white);font-weight:400;}
+.header-right{display:flex;gap:10px;align-items:center;}
+.btn{padding:9px 22px;font-family:var(--fb);font-weight:300;font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:all .3s;line-height:1;}
+.btn-primary{background:var(--gold);color:#09080f;font-weight:500;}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--dim);}
+.btn-ghost:hover{border-color:var(--gold-border);color:var(--gold);}
+.btn-danger{background:transparent;border:1px solid rgba(196,92,92,.25);color:var(--danger);padding:6px 14px;font-size:9px;}
+.btn-danger:hover{background:rgba(196,92,92,.08);}
+.btn-add{display:block;width:100%;padding:13px;background:var(--gold-dim);border:1px dashed rgba(232,169,106,.25);border-radius:2px;color:rgba(232,169,106,.6);font-family:var(--fb);font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:14px;}
+.btn-add:hover{background:rgba(232,169,106,.1);color:var(--gold);border-color:var(--gold-border);}
+main{max-width:1180px;margin:0 auto;padding:36px 28px;}
+.tab-bar{display:flex;border-bottom:1px solid var(--border);margin-bottom:36px;gap:2px;flex-wrap:wrap;}
+.tab{padding:12px 24px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2);cursor:pointer;border-bottom:2px solid transparent;transition:all .3s;background:none;border:none;font-family:var(--fb);font-weight:300;}
+.tab:hover{color:var(--dim);}
+.tab.active{color:var(--gold);border-bottom:2px solid var(--gold);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+.notice{background:rgba(232,169,106,.06);border:1px solid rgba(232,169,106,.18);border-radius:3px;padding:18px 22px;margin-bottom:28px;font-size:12px;line-height:1.7;color:rgba(240,232,218,.65);}
+.notice strong{color:var(--gold);font-weight:400;}
+.notice code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:2px;font-size:11px;color:rgba(232,169,106,.8);}
+
+.stat-row{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;}
+.stat-card{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:16px 20px;}
+.stat-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim2);margin-bottom:6px;}
+.stat-value{font-family:var(--ph);font-style:italic;font-size:1.8rem;color:var(--white);line-height:1;}
+
+.slides-list{display:flex;flex-direction:column;gap:14px;}
+.slide-card{background:var(--surface);border:1px solid var(--border);border-radius:3px;overflow:hidden;transition:border-color .25s;}
+.slide-card:hover{border-color:var(--border-hover);}
+.slide-card.open{border-color:rgba(232,169,106,.18);}
+.slide-card-header{display:flex;align-items:center;gap:14px;padding:15px 22px;cursor:pointer;border-bottom:1px solid transparent;transition:border-color .2s;}
+.slide-card.open .slide-card-header{border-bottom:1px solid var(--border);}
+.slide-num{width:26px;height:26px;border:1px solid var(--gold-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold);flex-shrink:0;font-weight:300;}
+.slide-card-title{flex:1;font-size:13px;letter-spacing:.02em;}
+.slide-card-meta{font-size:10px;color:var(--dim2);letter-spacing:.1em;}
+.slide-toggle{color:var(--dim2);transition:transform .3s;font-size:10px;}
+.slide-card.open .slide-toggle{transform:rotate(180deg);}
+.slide-card-body{display:none;padding:22px;}
+.slide-card.open .slide-card-body{display:block;}
+
+.songs-list{display:flex;flex-direction:column;gap:12px;}
+.song-card{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:18px 22px;transition:border-color .25s;}
+.song-card:hover{border-color:var(--border-hover);}
+.song-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.song-num{width:30px;height:30px;background:var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ph);font-style:italic;font-size:13px;color:var(--gold);flex-shrink:0;}
+.song-label{flex:1;font-size:14px;}
+.audio-upload-row{display:flex;gap:8px;align-items:stretch;}
+.audio-upload-row input[type="text"]{flex:1;}
+.audio-upload-label{flex-shrink:0;padding:9px 16px;background:var(--gold-dim);border:1px dashed rgba(232,169,106,.28);border-radius:2px;color:rgba(232,169,106,.6);font-family:var(--fb);font-size:10px;letter-spacing:.15em;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.audio-upload-label:hover{background:rgba(232,169,106,.12);color:var(--gold);}
+.file-input{display:none;}
+.audio-status{font-size:10px;margin-top:6px;letter-spacing:.08em;}
+.audio-status.has-file{color:var(--success);}
+.audio-status.no-file{color:var(--dim2);}
+
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface2);border:1px solid var(--gold-border);color:var(--gold);padding:12px 28px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;border-radius:2px;opacity:0;transition:all .4s ease;pointer-events:none;z-index:9999;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group.full{grid-column:1/-1;}
+label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--dim2);}
+input,select,textarea{background:var(--surface3);border:1px solid var(--border);border-radius:2px;color:var(--white);font-family:var(--fb);font-weight:300;font-size:13px;padding:9px 12px;transition:border-color .25s;width:100%;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-border);}
+textarea{resize:vertical;min-height:72px;line-height:1.6;}
+select option{background:var(--surface3);}
+
+.lines-section{margin-top:18px;}
+.lines-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--dim2);margin-bottom:10px;display:block;}
+.line-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+.line-row input{flex:1;}
+.line-row select{width:90px;flex-shrink:0;}
+.line-del{background:none;border:none;color:rgba(196,92,92,.5);cursor:pointer;font-size:16px;padding:4px 6px;transition:color .2s;}
+.line-del:hover{color:var(--danger);}
+.btn-line-add{margin-top:6px;padding:7px 16px;background:none;border:1px dashed rgba(255,255,255,.12);border-radius:2px;color:var(--dim2);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:var(--fb);transition:all .25s;}
+.btn-line-add:hover{border-color:var(--gold-border);color:var(--gold);}
+
+.import-area{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:24px;}
+.import-area textarea{min-height:160px;font-size:11px;font-family:monospace;}
+
+@media(max-width:680px){.form-grid{grid-template-columns:1fr;}header{padding:16px 20px;}main{padding:24px 16px;}.stat-row{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon"></div>
+    <span class="logo-text">For <strong>Her</strong> — Admin</span>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-ghost" onclick="previewSite()">▶ Preview</button>
+    <button class="btn btn-primary" onclick="exportAndApply()">Export + Copy JSON</button>
+  </div>
+</header>
+
+<main>
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchTab('slides',this)">Slides</button>
+    <button class="tab" onclick="switchTab('songs',this)">Songs</button>
+    <button class="tab" onclick="switchTab('endcard',this)">End Card</button>
+    <button class="tab" onclick="switchTab('pageedit',this)">Page</button>
+    <button class="tab" onclick="switchTab('importexport',this)">Import / Export</button>
+  </div>
+
+  <!-- SLIDES -->
+  <div class="tab-content active" id="tab-slides">
+    <div class="notice">
+      <strong>How to publish changes:</strong> Edit here → click <strong>Export + Copy JSON</strong> → paste the copied JSON into the <code>GIFT_CONTENT</code> variable in <code>index.html</code> → redeploy to Vercel. Changes save to your browser automatically.
+    </div>
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-label">Slides</div><div class="stat-value" id="stat-slides">0</div></div>
+      <div class="stat-card"><div class="stat-label">Songs</div><div class="stat-value" id="stat-songs">0</div></div>
+      <div class="stat-card"><div class="stat-label">Total Duration</div><div class="stat-value" id="stat-dur">0m</div></div>
+    </div>
+    <div class="slides-list" id="slides-list"></div>
+    <button class="btn-add" onclick="addSlide()">+ Add Slide</button>
+  </div>
+
+  <!-- SONGS -->
+  <div class="tab-content" id="tab-songs">
+    <div class="notice">
+      Upload <strong>.mp3 files</strong> for each song. They are stored as base64 in your browser and included in the exported JSON. <strong>Note:</strong> large audio files make the JSON very large — keep songs under ~4MB each for best results.
+    </div>
+    <div class="songs-list" id="songs-list"></div>
+    <button class="btn-add" onclick="addSong()">+ Add Song</button>
+  </div>
+
+  <!-- END CARD -->
+  <div class="tab-content" id="tab-endcard">
+    <div style="max-width:560px;">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Pre-title line</label>
+          <input type="text" id="ec-pre" placeholder="With love, always" oninput="saveLocal()"/>
+        </div>
+        <div class="form-group full">
+          <label>Main title</label>
+          <input type="text" id="ec-title" placeholder="Happy Birthday." oninput="saveLocal()"/>
+        </div>
+        <div class="form-group full">
+          <label>Subtitle / Year line</label>
+          <input type="text" id="ec-sub" placeholder="You deserve the whole world." oninput="saveLocal()"/>
+        </div>
+        <div class="form-group full">
+          <label>Message (use \n for line breaks)</label>
+          <textarea id="ec-msg" placeholder="Every song, every frame —\nmade only for you." oninput="saveLocal()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE -->
+  <div class="tab-content" id="tab-pageedit">
+    <div style="max-width:480px;">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Recipient name (shown on intro screen)</label>
+          <input type="text" id="pg-name" placeholder="Her" oninput="saveLocal()"/>
+        </div>
+        <div class="form-group full">
+          <label>Browser tab title</label>
+          <input type="text" id="pg-tabtitle" placeholder="For Her — Happy Birthday" oninput="saveLocal()"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT / EXPORT -->
+  <div class="tab-content" id="tab-importexport">
+    <div class="notice">
+      <strong>Export:</strong> Copy the JSON below and paste it as the <code>GIFT_CONTENT</code> value in <code>index.html</code>, then redeploy.<br/>
+      <strong>Import:</strong> Paste previously exported JSON below and click Import to load it into the editor.
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:860px;">
+      <div>
+        <label style="display:block;margin-bottom:8px;">Current data (copy this)</label>
+        <div class="import-area">
+          <textarea id="export-box" readonly placeholder="Click 'Refresh Export' to generate…"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <button class="btn btn-ghost" onclick="refreshExport()">Refresh Export</button>
+          <button class="btn btn-primary" onclick="copyExport()">Copy to Clipboard</button>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px;">Import JSON</label>
+        <div class="import-area">
+          <textarea id="import-box" placeholder="Paste exported JSON here…"></textarea>
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="importJSON()">Import</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const DEFAULT_DATA = {
+  page: { name: "Her", tabTitle: "For Her — Happy Birthday" },
+  songs: [
+    { title: "Kasoor — Prateek Kuhad",      ytId: "N3vQBQ3XPCY", start: 30, volume: 0.85 },
+    { title: "Baarishein — Atif Aslam",      ytId: "ixrSQoJ57WM", start: 15, volume: 0.85 },
+    { title: "Tum Hi Ho — Arijit Singh",     ytId: "Umqb9KENgmk", start: 10, volume: 0.85 },
+    { title: "Tera Yaar Hoon Main — Arijit", ytId: "f0Z1dOOzN5E", start: 12, volume: 0.85 },
+    { title: "Khairiyat — Arijit Singh",     ytId: "dBgtCsrR4xU", start: 18, volume: 0.85 }
+  ],
+  slides: [
+    { img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=85", tint:"rgba(40,20,8,0.32)", kenBurns:"zoom-in",  pos:"pos-bc", song:0, dur:9000,  lines:[{text:"There are people you meet",delay:1},{text:"and the world quietly shifts.",delay:2,color:"gold"}] },
+    { img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1600&q=85", tint:"rgba(30,12,5,0.3)",  kenBurns:"pan-right", pos:"pos-bl", song:0, dur:9000,  lines:[{text:"She was one of them.",delay:1,size:"big",color:"gold"}] },
+    { img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1600&q=85", tint:"rgba(30,10,5,0.28)", kenBurns:"drift-up",  pos:"pos-bc", song:0, dur:9000,  lines:[{text:"Kasoor tera nahi.",delay:1,size:"big",color:"gold"},{text:"Aur mera bhi nahi.",delay:2}] },
+    { img:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&q=85", tint:"rgba(30,8,5,0.28)",  kenBurns:"zoom-in",   pos:"pos-mc", song:2, dur:10000, lines:[{text:"Tum hi ho.",delay:1,size:"big",color:"gold"}] },
+    { img:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=85", tint:"rgba(5,0,18,0.35)",  kenBurns:"zoom-out",  pos:"pos-mc", song:4, dur:13000, lines:[{text:"Happy Birthday.",delay:1,size:"big",color:"gold"},{text:"You deserve every beautiful thing.",delay:2},{text:"Every single one.",delay:3,color:"rose"}] }
+  ],
+  endCard: { pre:"With everything", title:"Happy Birthday.", sub:"Always yours to keep.", msg:"Kasoor · Baarishein · Tum Hi Ho\nTera Yaar Hoon Main · Khairiyat" }
+};
+
+let data = JSON.parse(localStorage.getItem('gift-admin-data') || 'null') || JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+function saveLocal() {
+  collectFormData();
+  localStorage.setItem('gift-admin-data', JSON.stringify(data));
+}
+
+function collectFormData() {
+  data.endCard = {
+    pre:   document.getElementById('ec-pre')?.value || '',
+    title: document.getElementById('ec-title')?.value || '',
+    sub:   document.getElementById('ec-sub')?.value || '',
+    msg:   document.getElementById('ec-msg')?.value || ''
+  };
+  data.page = {
+    name:     document.getElementById('pg-name')?.value || '',
+    tabTitle: document.getElementById('pg-tabtitle')?.value || ''
+  };
+}
+
+// ─────────────────────────────────────────────
+// TABS
+// ─────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─────────────────────────────────────────────
+// RENDER SLIDES
+// ─────────────────────────────────────────────
+function renderSlides() {
+  const list = document.getElementById('slides-list');
+  list.innerHTML = '';
+
+  data.slides.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'slide-card';
+    card.id = `sc-${i}`;
+
+    const preview = s.lines?.map(l => l.text).join(' / ').substring(0, 60) || '—';
+
+    card.innerHTML = `
+      <div class="slide-card-header" onclick="toggleCard(${i})">
+        <div class="slide-num">${i + 1}</div>
+        <div class="slide-card-title">${escHtml(preview)}</div>
+        <div class="slide-card-meta">Song ${(s.song ?? 0) + 1} · ${((s.dur || 9000)/1000).toFixed(0)}s</div>
+        <button class="btn btn-danger" style="margin-left:8px" onclick="event.stopPropagation();deleteSlide(${i})">✕</button>
+        <div class="slide-toggle">▼</div>
+      </div>
+      <div class="slide-card-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Image URL</label>
+            <input type="text" value="${escAttr(s.img || '')}" onchange="updateSlideField(${i},'img',this.value)" placeholder="https://…"/>
+          </div>
+          <div class="form-group">
+            <label>Ken Burns Effect</label>
+            <select onchange="updateSlideField(${i},'kenBurns',this.value)">
+              ${['zoom-in','zoom-out','pan-right','pan-left','drift-up','drift-down'].map(v =>
+                `<option value="${v}"${s.kenBurns===v?' selected':''}>${v}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Text Position</label>
+            <select onchange="updateSlideField(${i},'pos',this.value)">
+              ${['pos-bc','pos-bl','pos-br','pos-mc','pos-ml','pos-tc','pos-tr','pos-tl'].map(v =>
+                `<option value="${v}"${s.pos===v?' selected':''}>${v.replace('pos-','')}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Song index (0-based)</label>
+            <input type="number" min="0" value="${s.song ?? 0}" onchange="updateSlideField(${i},'song',+this.value)"/>
+          </div>
+          <div class="form-group">
+            <label>Duration (ms)</label>
+            <input type="number" min="3000" step="500" value="${s.dur || 9000}" onchange="updateSlideField(${i},'dur',+this.value)"/>
+          </div>
+          <div class="form-group full">
+            <label>Tint colour (rgba)</label>
+            <input type="text" value="${escAttr(s.tint || 'rgba(0,0,0,0.28)')}" onchange="updateSlideField(${i},'tint',this.value)"/>
+          </div>
+        </div>
+        <div class="lines-section">
+          <span class="lines-label">Text lines</span>
+          <div id="lines-${i}"></div>
+          <button class="btn-line-add" onclick="addLine(${i})">+ Add line</button>
+        </div>
+      </div>`;
+
+    list.appendChild(card);
+    renderLines(i);
+  });
+
+  document.getElementById('stat-slides').textContent = data.slides.length;
+  const totalMs = data.slides.reduce((a, s) => a + (s.dur || 9000), 0);
+  document.getElementById('stat-dur').textContent = `${(totalMs/60000).toFixed(1)}m`;
+}
+
+function renderLines(si) {
+  const cont = document.getElementById(`lines-${si}`);
+  if (!cont) return;
+  cont.innerHTML = '';
+  const lines = data.slides[si].lines || [];
+  lines.forEach((l, li) => {
+    const row = document.createElement('div');
+    row.className = 'line-row';
+    row.innerHTML = `
+      <input type="text" value="${escAttr(l.text || '')}" placeholder="Line text"
+        onchange="updateLine(${si},${li},'text',this.value)"/>
+      <select onchange="updateLine(${si},${li},'delay',+this.value)">
+        ${[1,2,3,4,5].map(v=>`<option value="${v}"${l.delay===v?' selected':''}>${v}</option>`).join('')}
+      </select>
+      <select onchange="updateLine(${si},${li},'color',this.value)">
+        ${['','gold','rose','blue','dim'].map(v=>`<option value="${v}"${(l.color||'')===v?' selected':''}>${v||'default'}</option>`).join('')}
+      </select>
+      <select onchange="updateLine(${si},${li},'size',this.value)">
+        ${['','big','hero','sm','xs'].map(v=>`<option value="${v}"${(l.size||'')===v?' selected':''}>${v||'normal'}</option>`).join('')}
+      </select>
+      <button class="line-del" onclick="deleteLine(${si},${li})">×</button>`;
+    cont.appendChild(row);
+  });
+}
+
+function toggleCard(i) {
+  document.getElementById(`sc-${i}`)?.classList.toggle('open');
+}
+
+function updateSlideField(i, field, val) {
+  data.slides[i][field] = val;
+  saveLocal();
+  if (field === 'song' || field === 'dur') renderSlides();
+}
+
+function updateLine(si, li, field, val) {
+  if (!data.slides[si].lines) data.slides[si].lines = [];
+  data.slides[si].lines[li][field] = val || undefined;
+  if (!val) delete data.slides[si].lines[li][field];
+  saveLocal();
+}
+
+function addLine(si) {
+  if (!data.slides[si].lines) data.slides[si].lines = [];
+  data.slides[si].lines.push({ text: 'New line', delay: 1 });
+  saveLocal();
+  renderLines(si);
+}
+
+function deleteLine(si, li) {
+  data.slides[si].lines.splice(li, 1);
+  saveLocal();
+  renderLines(si);
+}
+
+function addSlide() {
+  data.slides.push({
+    img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=85',
+    tint: 'rgba(5,0,18,0.35)', kenBurns: 'zoom-in', pos: 'pos-bc', song: 0, dur: 9000,
+    lines: [{ text: 'New slide', delay: 1 }]
+  });
+  saveLocal();
+  renderSlides();
+  const newIdx = data.slides.length - 1;
+  setTimeout(() => { document.getElementById(`sc-${newIdx}`)?.classList.add('open'); }, 50);
+}
+
+function deleteSlide(i) {
+  if (!confirm(`Delete slide ${i + 1}?`)) return;
+  data.slides.splice(i, 1);
+  saveLocal();
+  renderSlides();
+}
+
+// ─────────────────────────────────────────────
+// RENDER SONGS
+// ─────────────────────────────────────────────
+function renderSongs() {
+  const list = document.getElementById('songs-list');
+  list.innerHTML = '';
+
+  data.songs.forEach((song, i) => {
+    const hasAudio = !!(song.audioData || song.audioUrl);
+    const card = document.createElement('div');
+    card.className = 'song-card';
+    card.innerHTML = `
+      <div class="song-header">
+        <div class="song-num">${i + 1}</div>
+        <div class="song-label">${escHtml(song.title || `Song ${i+1}`)}</div>
+        <button class="btn btn-danger" onclick="deleteSong(${i})">Remove</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Title</label>
+          <input type="text" value="${escAttr(song.title||'')}" onchange="updateSong(${i},'title',this.value)" placeholder="Song title"/>
+        </div>
+        <div class="form-group">
+          <label>Start time (seconds)</label>
+          <input type="number" min="0" value="${song.start||0}" onchange="updateSong(${i},'start',+this.value)"/>
+        </div>
+        <div class="form-group">
+          <label>Volume (0–1)</label>
+          <input type="number" min="0" max="1" step="0.05" value="${song.volume||0.85}" onchange="updateSong(${i},'volume',+this.value)"/>
+        </div>
+        <div class="form-group full">
+          <label>Audio file (.mp3)</label>
+          <div class="audio-upload-row">
+            <input type="text" value="${escAttr(song.audioUrl||'')}" placeholder="Or enter a direct .mp3 URL" onchange="updateSong(${i},'audioUrl',this.value)"/>
+            <label class="audio-upload-label">
+              <input class="file-input" type="file" accept="audio/*" onchange="handleAudioUpload(event,${i})"/>
+              📁 Upload MP3
+            </label>
+          </div>
+          <div class="audio-status ${hasAudio?'has-file':'no-file'}" id="audio-status-${i}">
+            ${hasAudio ? '✓ Audio loaded' : '⚠ No audio — music won\'t play'}
+          </div>
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+
+  document.getElementById('stat-songs').textContent = data.songs.length;
+}
+
+function updateSong(i, field, val) {
+  data.songs[i][field] = val;
+  saveLocal();
+  if (field === 'title') renderSongs();
+}
+
+function handleAudioUpload(event, i) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) { toast('File too large (max 8MB)'); return; }
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    data.songs[i].audioData = e.target.result;
+    delete data.songs[i].audioUrl;
+    saveLocal();
+    const statusEl = document.getElementById(`audio-status-${i}`);
+    if (statusEl) {
+      statusEl.textContent = `✓ ${file.name} loaded`;
+      statusEl.className = 'audio-status has-file';
+    }
+    toast(`Audio loaded: ${file.name}`);
+  };
+  reader.readAsDataURL(file);
+}
+
+function addSong() {
+  data.songs.push({ title: 'New Song', start: 0, volume: 0.85 });
+  saveLocal();
+  renderSongs();
+}
+
+function deleteSong(i) {
+  if (!confirm(`Remove song ${i + 1}?`)) return;
+  data.songs.splice(i, 1);
+  saveLocal();
+  renderSongs();
+}
+
+// ─────────────────────────────────────────────
+// END CARD & PAGE
+// ─────────────────────────────────────────────
+function populateEndCard() {
+  const ec = data.endCard || {};
+  document.getElementById('ec-pre').value   = ec.pre   || '';
+  document.getElementById('ec-title').value = ec.title || '';
+  document.getElementById('ec-sub').value   = ec.sub   || '';
+  document.getElementById('ec-msg').value   = ec.msg   || '';
+}
+
+function populatePage() {
+  const pg = data.page || {};
+  document.getElementById('pg-name').value     = pg.name     || '';
+  document.getElementById('pg-tabtitle').value = pg.tabTitle || '';
+}
+
+// ─────────────────────────────────────────────
+// EXPORT / IMPORT
+// ─────────────────────────────────────────────
+function getExportJSON() {
+  collectFormData();
+  return JSON.stringify(data, null, 2);
+}
+
+function refreshExport() {
+  document.getElementById('export-box').value = getExportJSON();
+  toast('Export refreshed');
+}
+
+function copyExport() {
+  const json = getExportJSON();
+  document.getElementById('export-box').value = json;
+  navigator.clipboard.writeText(json).then(() => toast('Copied to clipboard!'));
+}
+
+function exportAndApply() {
+  const json = getExportJSON();
+  navigator.clipboard.writeText(json).then(() => {
+    toast('JSON copied! Paste into GIFT_CONTENT in index.html');
+  }).catch(() => {
+    document.getElementById('export-box').value = json;
+    switchTab('importexport', document.querySelectorAll('.tab')[4]);
+    toast('Clipboard blocked — copy from the Export box below');
+  });
+}
+
+function importJSON() {
+  try {
+    const parsed = JSON.parse(document.getElementById('import-box').value.trim());
+    data = parsed;
+    localStorage.setItem('gift-admin-data', JSON.stringify(data));
+    renderAll();
+    toast('Imported successfully!');
+  } catch(e) {
+    toast('Invalid JSON — check and try again');
+  }
+}
+
+// ─────────────────────────────────────────────
+// PREVIEW
+// ─────────────────────────────────────────────
+function previewSite() {
+  window.open('/', '_blank');
+}
+
+// ─────────────────────────────────────────────
+// UTILITIES
+// ─────────────────────────────────────────────
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function escAttr(str) {
+  return String(str).replace(/"/g,'&quot;');
+}
+
+function renderAll() {
+  renderSlides();
+  renderSongs();
+  populateEndCard();
+  populatePage();
+}
+
+renderAll();
+</script>
+</body>
+</html>
