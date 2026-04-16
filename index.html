@@ -517,7 +517,148 @@ const GIFT_CONTENT = {
 // The admin panel lets you upload audio files and exports them as base64.
 // ─────────────────────────────────────────────
 
-let state = GIFT_CONTENT;
+let state ={
+  "page": {
+    "name": "Her",
+    "tabTitle": "hiiii"
+  },
+  "songs": [
+    {
+      "title": "Kasoor — Prateek Kuhad",
+      "ytId": "N3vQBQ3XPCY",
+      "start": 30,
+      "volume": 0.85
+    },
+    {
+      "title": "Baarishein — Atif Aslam",
+      "ytId": "ixrSQoJ57WM",
+      "start": 15,
+      "volume": 0.85
+    },
+    {
+      "title": "Tum Hi Ho — Arijit Singh",
+      "ytId": "Umqb9KENgmk",
+      "start": 10,
+      "volume": 0.85
+    },
+    {
+      "title": "Tera Yaar Hoon Main — Arijit",
+      "ytId": "f0Z1dOOzN5E",
+      "start": 12,
+      "volume": 0.85
+    },
+    {
+      "title": "Khairiyat — Arijit Singh",
+      "ytId": "dBgtCsrR4xU",
+      "start": 18,
+      "volume": 0.85
+    }
+  ],
+  "slides": [
+    {
+      "img": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=85",
+      "tint": "rgba(40,20,8,0.32)",
+      "kenBurns": "zoom-in",
+      "pos": "pos-bc",
+      "song": 0,
+      "dur": 9000,
+      "lines": [
+        {
+          "text": "There are people you meet",
+          "delay": 1
+        },
+        {
+          "text": "and the world quietly shifts.",
+          "delay": 2,
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1600&q=85",
+      "tint": "rgba(30,12,5,0.3)",
+      "kenBurns": "pan-right",
+      "pos": "pos-bl",
+      "song": 0,
+      "dur": 9000,
+      "lines": [
+        {
+          "text": "She was one of them.",
+          "delay": 1,
+          "size": "big",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1600&q=85",
+      "tint": "rgba(30,10,5,0.28)",
+      "kenBurns": "drift-up",
+      "pos": "pos-bc",
+      "song": 0,
+      "dur": 9000,
+      "lines": [
+        {
+          "text": "Kasoor tera nahi.",
+          "delay": 1,
+          "size": "big",
+          "color": "gold"
+        },
+        {
+          "text": "Aur mera bhi nahi.",
+          "delay": 2
+        }
+      ]
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&q=85",
+      "tint": "rgba(30,8,5,0.28)",
+      "kenBurns": "zoom-in",
+      "pos": "pos-mc",
+      "song": 2,
+      "dur": 10000,
+      "lines": [
+        {
+          "text": "Tum hi ho.",
+          "delay": 1,
+          "size": "big",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=85",
+      "tint": "rgba(5,0,18,0.35)",
+      "kenBurns": "zoom-out",
+      "pos": "pos-mc",
+      "song": 4,
+      "dur": 13000,
+      "lines": [
+        {
+          "text": "Happy Birthday.",
+          "delay": 1,
+          "size": "big",
+          "color": "gold"
+        },
+        {
+          "text": "You deserve every beautiful thing.",
+          "delay": 2
+        },
+        {
+          "text": "Every single one.",
+          "delay": 3,
+          "color": "rose"
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "pre": "With everything",
+    "title": "Happy Birthday.",
+    "sub": "Always yours to keep.",
+    "msg": "Kasoor · Baarishein · Tum Hi Ho\nTera Yaar Hoon Main · Khairiyat"
+  }
+};
 let cur = -1, running = false, activeSng = -1;
 let audioElements = [];
 let stTimer = null;
